@@ -1,0 +1,5 @@
+[theme]
+primaryColor = "#2F7FC1"
+
+[browser]
+gatherUsageStats = false

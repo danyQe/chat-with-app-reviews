@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 880" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Source Sans 3', Helvetica, Arial, sans-serif">
+<title id="t">How the data flows</title><desc id="d">Reviews are loaded and cleaned into PostgreSQL. A classifier, keyword rules and an embedding model add themes and vectors. The dashboard reads the database, and the LLM is called only for the chat and summaries.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5561"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F7FC1"/></marker><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D1600A"/></marker></defs>
+<rect width="1300" height="880" fill="#fff"/>
+<text x="30" y="44" font-size="28" font-weight="600" fill="#1F2933" text-anchor="start">How the data flows</text>
+<rect x="690" y="28" width="20" height="16" rx="3" fill="#FCEBDD" stroke="#D1600A" stroke-width="1.8"/>
+<text x="718" y="42" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Classifier and keyword rules</text>
+<rect x="980" y="28" width="20" height="16" rx="3" fill="#E1EEF8" stroke="#2F7FC1" stroke-width="1.8"/>
+<text x="1008" y="42" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">LLM</text>
+<rect x="1070" y="28" width="20" height="16" rx="3" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="1098" y="42" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Database and code</text>
+<rect x="30" y="95" width="230" height="90" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="46" y="134.5" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">App reviews (CSV)</text>
+<text x="46" y="158.5" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">16,253 reviews, 3 apps</text>
+<rect x="320" y="95" width="270" height="90" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="336" y="123.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Load and clean</text>
+<text x="336" y="147.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Check rows, mask emails</text>
+<text x="336" y="170.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">and phone numbers</text>
+<rect x="320" y="250" width="270" height="390" rx="10" fill="#FAFBFC" stroke="#D1600A" stroke-width="1.5"/>
+<text x="336" y="280" font-size="20" font-weight="600" fill="#1F2933" text-anchor="start">Label every review</text>
+<rect x="336" y="296" width="238" height="92" rx="6" fill="#FCEBDD" stroke="#D1600A" stroke-width="1.8"/>
+<text x="352" y="325.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">TF-IDF classifier</text>
+<text x="352" y="349.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">General themes, such as</text>
+<text x="352" y="372.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">crashes or ease of use</text>
+<rect x="336" y="404" width="238" height="92" rx="6" fill="#FCEBDD" stroke="#D1600A" stroke-width="1.8"/>
+<text x="352" y="433.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Keyword rules</text>
+<text x="352" y="457.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">App themes, such as</text>
+<text x="352" y="480.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">pay or navigation</text>
+<rect x="336" y="524" width="238" height="96" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="352" y="555.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Embedding model</text>
+<text x="352" y="579.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Turns each review’s</text>
+<text x="352" y="602.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">meaning into numbers</text>
+<rect x="30" y="297" width="230" height="90" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="46" y="325.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Labelled corpus</text>
+<text x="46" y="349.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">9,361 reviews</text>
+<text x="46" y="372.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">of 33 other apps</text>
+<rect x="680" y="95" width="250" height="545" rx="10" fill="#FAFBFC" stroke="#5B6673" stroke-width="1.5"/>
+<text x="696" y="125" font-size="20" font-weight="600" fill="#1F2933" text-anchor="start">PostgreSQL + pgvector</text>
+<rect x="696" y="140" width="218" height="74" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="712" y="171.5" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Reviews</text>
+<text x="712" y="195.5" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Text, date, rating</text>
+<rect x="696" y="384" width="218" height="74" rx="6" fill="#FCEBDD" stroke="#D1600A" stroke-width="1.8"/>
+<text x="712" y="415.5" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Themes</text>
+<text x="712" y="439.5" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Per review</text>
+<rect x="696" y="536" width="218" height="74" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="712" y="567.5" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Embeddings</text>
+<text x="712" y="591.5" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">For search by meaning</text>
+<rect x="696" y="270" width="218" height="74" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="712" y="301.5" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Saved summaries</text>
+<text x="712" y="325.5" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Reused while current</text>
+<rect x="1020" y="95" width="250" height="90" rx="6" fill="#E1EEF8" stroke="#2F7FC1" stroke-width="1.8"/>
+<text x="1036" y="123.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">LLM</text>
+<text x="1036" y="147.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Called only for the</text>
+<text x="1036" y="170.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">chat and summaries</text>
+<rect x="1020" y="250" width="250" height="520" rx="10" fill="#FAFBFC" stroke="#5B6673" stroke-width="1.5"/>
+<text x="1036" y="280" font-size="20" font-weight="600" fill="#1F2933" text-anchor="start">Dashboard</text>
+<rect x="1036" y="296" width="218" height="92" rx="6" fill="#E1EEF8" stroke="#2F7FC1" stroke-width="1.8"/>
+<text x="1052" y="325.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Chat</text>
+<text x="1052" y="349.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Cited answers to</text>
+<text x="1052" y="372.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">any question</text>
+<rect x="1036" y="404" width="218" height="92" rx="6" fill="#E1EEF8" stroke="#2F7FC1" stroke-width="1.8"/>
+<text x="1052" y="444.5" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Theme summaries</text>
+<text x="1052" y="468.5" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Cited, and saved</text>
+<rect x="1036" y="512" width="218" height="92" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="1052" y="541.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Charts and reviews</text>
+<text x="1052" y="565.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Counted with SQL,</text>
+<text x="1052" y="588.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">no LLM</text>
+<rect x="1036" y="660" width="218" height="92" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="1052" y="689.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Reliability notes</text>
+<text x="1052" y="713.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">How often each theme</text>
+<text x="1052" y="736.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">is right</text>
+<rect x="30" y="680" width="230" height="90" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="46" y="708.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Hand-labelled reviews</text>
+<text x="46" y="732.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">850 reviews, never</text>
+<text x="46" y="755.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">used for training</text>
+<rect x="320" y="680" width="270" height="90" rx="6" fill="#EEF0F3" stroke="#5B6673" stroke-width="1.8"/>
+<text x="336" y="708.0" font-size="19" font-weight="600" fill="#1F2933" text-anchor="start">Test the labels</text>
+<text x="336" y="732.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">Precision and recall</text>
+<text x="336" y="755.0" font-size="17" font-weight="400" fill="#4A5561" text-anchor="start">for each theme</text>
+<path d="M260 160H318" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M590 160H694" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M696 195H640V225H455V248" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="478" y="216" font-size="16" font-weight="400" fill="#4A5561" text-anchor="start">review text</text>
+<path d="M260 342H334" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M574 342H630V410H694" fill="none" stroke="#D1600A" stroke-width="2.2" marker-end="url(#c)"/>
+<path d="M574 450H630V432H694" fill="none" stroke="#D1600A" stroke-width="2.2" marker-end="url(#c)"/>
+<path d="M574 573H694" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M930 440H1018" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1145 187V248" fill="none" stroke="#2F7FC1" stroke-width="2.2" marker-end="url(#b)" marker-start='url(#b)'/>
+<text x="1132" y="224" font-size="16" font-weight="400" fill="#4A5561" text-anchor="end">context, answer</text>
+<path d="M260 725H318" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M590 725H1034" fill="none" stroke="#4A5561" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="30" y="835" font-size="18" font-weight="400" fill="#4A5561" text-anchor="start">Everything on the left runs once per data load, on your own computer. Only the reviews needed for an answer are sent to the LLM.</text>
+</svg>

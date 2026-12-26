@@ -1,0 +1,19 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_USER: feedback, POSTGRES_PASSWORD: feedback, POSTGRES_DB: feedback}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U feedback" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      # The tests don't embed anything, so skip sentence-transformers, which is a very large download.
+      - run: grep -v sentence-transformers requirements.txt > ci.txt && pip install -r ci.txt
+      - run: python -m pytest
+        env: {REQUIRE_DB: "1"}

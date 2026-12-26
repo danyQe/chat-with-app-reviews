@@ -1,0 +1,23 @@
+[project]
+name = "feedback-pipeline"
+version = "0.1.0"
+description = "Turns app reviews into themes, trends and cited summaries with SQL and an LLM"
+readme = "README.md"
+authors = [
+    { name = "GOUTHAM DECHINENI", email = "raogoutham374@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.50",
+    "openpyxl>=3.1",
+    "pandas>=2.2",
+    "psycopg[binary]>=3.1",
+    "pytest>=8",
+    "python-dotenv>=1.2.5",
+    "scikit-learn>=1.4,<1.14",
+    "sentence-transformers>=3",
+    "streamlit>=1.52",
+]
+
+[tool.uv]
+package = false
