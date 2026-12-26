@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/03a3435e-1f1a-46af-bd2c-de106feaf9cc
+
 # Product feedback insights pipeline
 
 Turns app reviews into themes, trends and cited summaries, using Python, PostgreSQL and an LLM.
